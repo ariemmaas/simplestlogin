@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Login</h3>
+
+<input id="username" placeholder="username"><br><br>
+<input id="password" placeholder="password" type="password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="result"></p>
+
+<script>
+function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    fetch("http://simplestlogin.infinityfreeapp.com/login.php", {
+        method: "POST",
+        body: new URLSearchParams({
+            username: user,
+            password: pass
+        })
+    })
+    .then(res => res.text())
+    .then(text => {
+        if (text === "success") {
+            document.getElementById("result").innerHTML = "Login OK!";
+            // You can redirect:
+            // window.location.href = "dashboard.html";
+        } else {
+            document.getElementById("result").innerHTML = "Login failed.";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
